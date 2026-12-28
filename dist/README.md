@@ -32,7 +32,7 @@ Install the package directly from the GitHub repository via npm:
 
 ```bash
 
-npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.2
+npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.3
 
 ```
 
