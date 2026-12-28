@@ -19,7 +19,7 @@
         id="weiss-a11y-toggle"
         type="button"
         weissA11yToggle="demo-accessibility-center"
-      >
+        >
         Launch accessibility center
       </button>
     </nav>
@@ -67,10 +67,12 @@
                 name="displayType"
                 [(ngModel)]="controls.displayType"
                 (ngModelChange)="syncOptions()"
-              >
-                <option *ngFor="let displayType of displayTypes" [ngValue]="displayType">
-                  {{ displayType }}
-                </option>
+                >
+                @for (displayType of displayTypes; track displayType) {
+                  <option [ngValue]="displayType">
+                    {{ displayType }}
+                  </option>
+                }
               </select>
 
               <label class="usa-label" for="position">Position</label>
@@ -80,10 +82,12 @@
                 name="position"
                 [(ngModel)]="controls.position"
                 (ngModelChange)="syncOptions()"
-              >
-                <option *ngFor="let position of positions" [ngValue]="position">
-                  {{ position }}
-                </option>
+                >
+                @for (position of positions; track position) {
+                  <option [ngValue]="position">
+                    {{ position }}
+                  </option>
+                }
               </select>
 
               <div class="usa-checkbox demo-checkbox">
@@ -94,7 +98,7 @@
                   type="checkbox"
                   [(ngModel)]="controls.overlay"
                   (ngModelChange)="syncOptions()"
-                >
+                  >
                 <label class="usa-checkbox__label" for="overlay">
                   Use overlay
                 </label>
@@ -108,7 +112,7 @@
                   type="checkbox"
                   [(ngModel)]="controls.multiSelectableAccordions"
                   (ngModelChange)="syncOptions()"
-                >
+                  >
                 <label class="usa-checkbox__label" for="multi-select">
                   Multi-select accordions
                 </label>
@@ -117,22 +121,24 @@
 
             <fieldset class="usa-fieldset demo-module-list">
               <legend class="usa-legend usa-legend--large">Features</legend>
-              <div class="usa-checkbox" *ngFor="let module of moduleKeys">
-                <input
-                  class="usa-checkbox__input usa-checkbox__input--tile"
-                  [id]="'module-' + module"
-                  [name]="'module-' + module"
-                  type="checkbox"
-                  [ngModel]="controls.modules[module]"
-                  (ngModelChange)="toggleModule(module, $event)"
-                >
-                <label class="usa-checkbox__label" [for]="'module-' + module">
-                  {{ moduleLabels[module] }}
-                  <span class="usa-checkbox__label-description">
-                    {{ moduleDescription(module) }}
-                  </span>
-                </label>
-              </div>
+              @for (module of moduleKeys; track module) {
+                <div class="usa-checkbox">
+                  <input
+                    class="usa-checkbox__input usa-checkbox__input--tile"
+                    [id]="'module-' + module"
+                    [name]="'module-' + module"
+                    type="checkbox"
+                    [ngModel]="controls.modules[module]"
+                    (ngModelChange)="toggleModule(module, $event)"
+                    >
+                  <label class="usa-checkbox__label" [for]="'module-' + module">
+                    {{ moduleLabels[module] }}
+                    <span class="usa-checkbox__label-description">
+                      {{ moduleDescription(module) }}
+                    </span>
+                  </label>
+                </div>
+              }
             </fieldset>
           </form>
         </aside>
@@ -163,28 +169,30 @@
             <div class="grid-row grid-gap margin-top-4">
               <div class="tablet:grid-col-6">
                 <h3>Current saved settings</h3>
-                <dl class="demo-settings-list" *ngIf="settings$ | async as settings">
-                  <div>
-                    <dt>Font size</dt>
-                    <dd>{{ settings.fontSize }}</dd>
-                  </div>
-                  <div>
-                    <dt>Theme</dt>
-                    <dd>{{ settings.theme }}</dd>
-                  </div>
-                  <div>
-                    <dt>Spacing</dt>
-                    <dd>{{ settings.spacing }}</dd>
-                  </div>
-                  <div>
-                    <dt>Layout</dt>
-                    <dd>{{ settings.layout }}</dd>
-                  </div>
-                  <div>
-                    <dt>Language</dt>
-                    <dd>{{ settings.language }}</dd>
-                  </div>
-                </dl>
+                @if (settings$ | async; as settings) {
+                  <dl class="demo-settings-list">
+                    <div>
+                      <dt>Font size</dt>
+                      <dd>{{ settings.fontSize }}</dd>
+                    </div>
+                    <div>
+                      <dt>Theme</dt>
+                      <dd>{{ settings.theme }}</dd>
+                    </div>
+                    <div>
+                      <dt>Spacing</dt>
+                      <dd>{{ settings.spacing }}</dd>
+                    </div>
+                    <div>
+                      <dt>Layout</dt>
+                      <dd>{{ settings.layout }}</dd>
+                    </div>
+                    <div>
+                      <dt>Language</dt>
+                      <dd>{{ settings.language }}</dd>
+                    </div>
+                  </dl>
+                }
               </div>
               <div class="tablet:grid-col-6">
                 <h3>Sample form</h3>
@@ -195,7 +203,7 @@
                   name="demo-input"
                   type="email"
                   value="user@example.com"
-                >
+                  >
                 <button class="usa-button margin-top-2" type="button">
                   Sample action
                 </button>

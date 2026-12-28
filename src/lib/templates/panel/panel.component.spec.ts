@@ -40,8 +40,7 @@ describe('PanelComponent', () => {
   });
 
   it('opens an accordion section when its heading button is clicked', () => {
-    component.data = panelData;
-    component.ngOnInit();
+    fixture.componentRef.setInput('data', panelData);
     fixture.detectChanges();
 
     const root: HTMLElement = fixture.nativeElement;
@@ -78,9 +77,47 @@ describe('PanelComponent', () => {
     expect(component.expand.theme).toBe(true);
   });
 
+  it('keeps a re-enabled section closed and preserves the currently open section', () => {
+    const root: HTMLElement = fixture.nativeElement;
+    const setModules = (modules: PanelData['modules']) => {
+      fixture.componentRef.setInput('data', { ...panelData, modules });
+      fixture.detectChanges();
+    };
+    const button = (id: string) =>
+      root.querySelector<HTMLButtonElement>(`button[aria-controls="${id}"]`)!;
+
+    setModules(panelData.modules);
+    button('accessibilityText').click();
+    fixture.detectChanges();
+    expect(button('accessibilityText').getAttribute('aria-expanded')).toBe('true');
+
+    setModules({ theme: panelData.modules.theme });
+    expect(root.querySelector('#accessibilityText')).toBeNull();
+    button('accessibilityTheme').click();
+    fixture.detectChanges();
+    setModules(panelData.modules);
+
+    expect(button('accessibilityText').getAttribute('aria-expanded')).toBe('false');
+    expect(root.querySelector<HTMLElement>('#accessibilityText')!.hidden).toBe(true);
+    expect(button('accessibilityTheme').getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector<HTMLElement>('#accessibilityTheme')!.hidden).toBe(false);
+  });
+
+  it('keeps only the first expanded module when switching to single-select', () => {
+    fixture.componentRef.setInput('data', { ...panelData, multiSelectableAccordions: true });
+    fixture.detectChanges();
+    component.toggleSection('fontSize');
+    component.toggleSection('theme');
+    expect(component.expand).toEqual({ fontSize: true, theme: true });
+
+    fixture.componentRef.setInput('data', panelData);
+    fixture.detectChanges();
+    expect(component.expand).toEqual({ fontSize: true, theme: false });
+  });
+
   it('closes other accordion sections unless multi-select is enabled', () => {
-    component.data = panelData;
-    component.ngOnInit();
+    fixture.componentRef.setInput('data', panelData);
+    fixture.detectChanges();
 
     component.toggleSection('fontSize');
     component.toggleSection('theme');

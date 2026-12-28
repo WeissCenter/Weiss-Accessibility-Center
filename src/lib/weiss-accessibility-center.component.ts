@@ -8,9 +8,11 @@ import {
   OnDestroy,
   AfterViewInit,
   Renderer2,
-  ElementRef
+  ElementRef,
+  ChangeDetectionStrategy,
+  signal
 } from "@angular/core";
-import { CommonModule } from "@angular/common";
+
 import { PanelComponent } from "./templates/panel/panel.component";
 import { StripComponent } from "./templates/strip/strip.component";
 import {
@@ -37,17 +39,13 @@ import { Subject, takeUntil } from "rxjs";
       [hidden]="!showWeissAccessibilityCenter"
       #center
     >
-      <div
-        class="background-overlay"
-        *ngIf="currentOptions.overlay"
-        (click)="
-          weissAccessibilityCenterService.toggleWeissAccessibilityCenter(
-            null,
-            true
-          )
-        "
-      ></div>
-      <ng-container *ngIf="currentOptions.displayType === 'panel'">
+      @if (currentOptions.overlay) {
+        <div
+          class="background-overlay"
+          (click)="weissAccessibilityCenterService.toggleWeissAccessibilityCenter(null, true)"
+        ></div>
+      }
+      @if (currentOptions.displayType === 'panel') {
         <weiss-accessibility-panel
           (statusMessageChange)="onStatusMessageChange($event)"
           [data]="data"
@@ -55,8 +53,8 @@ import { Subject, takeUntil } from "rxjs";
           [resetAllLabel]="resetAllLabel"
           [resetStatusMessage]="resetStatusMessage"
         ></weiss-accessibility-panel>
-      </ng-container>
-      <ng-container *ngIf="currentOptions.displayType === 'strip'">
+      }
+      @if (currentOptions.displayType === 'strip') {
         <weiss-accessibility-strip
           [closeSelectionPanel]="forceCloseSelectionPanel"
           (statusMessageChange)="onStatusMessageChange($event)"
@@ -65,10 +63,10 @@ import { Subject, takeUntil } from "rxjs";
           [resetLabel]="resetLabel"
           [resetStatusMessage]="resetStatusMessage"
         ></weiss-accessibility-strip>
-      </ng-container>
-      <ng-container *ngIf="currentOptions.displayType === 'popover'">
+      }
+      @if (currentOptions.displayType === 'popover') {
         <!-- <weiss-accessibility-popover></weiss-accessibility-popover> -->
-      </ng-container>
+      }
       <div
         aria-live="polite"
         role="status"
@@ -78,10 +76,11 @@ import { Subject, takeUntil } from "rxjs";
       >
         {{ statusMessage }}
       </div>
-        </div>
+    </div>
   `,
   encapsulation: ViewEncapsulation.None,
-  imports: [CommonModule, PanelComponent, StripComponent]
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PanelComponent, StripComponent]
 })
 export class WeissAccessibilityCenterComponent implements OnDestroy, AfterViewInit {
   @ViewChild("center", { read: ElementRef }) centerEl!: ElementRef<HTMLElement>;
@@ -114,7 +113,15 @@ export class WeissAccessibilityCenterComponent implements OnDestroy, AfterViewIn
   // Merged options object that will be used within the component
   currentOptions: AccessibilityOptions;
 
-  public showWeissAccessibilityCenter = false;
+  private readonly visible = signal(false);
+
+  get showWeissAccessibilityCenter(): boolean {
+    return this.visible();
+  }
+
+  set showWeissAccessibilityCenter(show: boolean) {
+    this.visible.set(show);
+  }
   public data: PanelData | undefined;
 
   private firstFocusableElement: HTMLElement | null = null;
@@ -417,8 +424,8 @@ export class WeissAccessibilityCenterComponent implements OnDestroy, AfterViewIn
       moduleData[module] = this.currentOptions[module];
     });
     const data: PanelData = {
-      title: this.currentOptions.title,
-      description: this.currentOptions.description,
+      title: this.currentOptions.title ?? "Accessibility settings",
+      description: this.currentOptions.description ?? "",
       modules: moduleData,
       multiSelectableAccordions:
         this.currentOptions.multiSelectableAccordions || false,

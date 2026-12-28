@@ -1,0 +1,17 @@
+{
+  "name": "weiss-accessibility-center",
+  "version": "1.6.0",
+  "peerDependencies": {
+    "@angular/common": ">=17 <23",
+    "@angular/core": ">=17 <23",
+    "@angular/forms": ">=17 <23",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./public-api.ts"
+  }
+}

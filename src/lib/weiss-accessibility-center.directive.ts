@@ -100,8 +100,8 @@ export class WeissAccessibilityToggleDirective implements OnInit, OnDestroy, OnC
     }
   }
 
-  @HostListener('click', ['$event.target'])
-  onClick(target: HTMLElement) {
+  @HostListener('click')
+  onClick(target: HTMLElement = this.el.nativeElement) {
     this.accessibilityService.toggleWeissAccessibilityCenter(target);
   }
 

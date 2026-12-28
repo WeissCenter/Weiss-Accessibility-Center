@@ -9,6 +9,7 @@ import {
   QueryList,
   ViewChild,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { CommonModule, AsyncPipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -24,6 +25,7 @@ import { WeissAccessibilityCenterService } from "../../weiss-accessibility-cente
   imports: [CommonModule, FormsModule, AsyncPipe],
   templateUrl: "./panel.component.html",
   styleUrl: "./panel.component.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class PanelComponent {
@@ -39,8 +41,18 @@ export class PanelComponent {
   multiSelectable: boolean = false;
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['data'] && this.data) {
-      this.multiSelectable = this.data.multiSelectableAccordions ?? false;
+    if (!changes['data']) return;
+
+    this.multiSelectable = this.data?.multiSelectableAccordions ?? false;
+    this.moduleKeys = Object.keys(this.data?.modules ?? {}) as ModuleTypes[];
+
+    // Forget removed sections. In single-select mode, keep the first open module.
+    const previous = this.expand;
+    this.expand = {};
+    let hasOpenSection = false;
+    for (const key of this.moduleKeys) {
+      this.expand[key] = !!previous[key] && (this.multiSelectable || !hasOpenSection);
+      if (this.expand[key]) hasOpenSection = true;
     }
   }
 
@@ -57,7 +69,7 @@ export class PanelComponent {
       // Wait for DOM update
       setTimeout(() => {
         const contentElement = document.getElementById(sectionId);
-        if (contentElement && this.expand[sectionId]) {
+        if (contentElement && !contentElement.hidden) {
           this.scrollElementIntoView(contentElement);
         }
       }, 0);
@@ -96,16 +108,4 @@ export class PanelComponent {
 
     this.expand[module] = shouldExpand;
   }
-
-  ngOnInit() {
-    if (this.data) {
-      this.multiSelectable = this.data.multiSelectableAccordions?? false;
-      this.moduleKeys = Object.keys(this.data.modules) as ModuleTypes[];
-      this.expand = this.moduleKeys.reduce((acc, module) => {
-        acc[module] = false;
-        return acc;
-      }, {} as { [key in ModuleTypes]?: boolean });
-    }
-  }
-
 }

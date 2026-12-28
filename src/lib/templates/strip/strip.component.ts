@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WeissAccessibilityCenterService } from '../../weiss-accessibility-center.service';
@@ -10,6 +10,7 @@ import { WeissAccessibilitySettings, ModuleTypes, PanelData } from '../../weiss-
   imports: [CommonModule, FormsModule, AsyncPipe],
   templateUrl: './strip.component.html',
   styleUrl: './strip.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class StripComponent {
@@ -72,14 +73,14 @@ export class StripComponent {
     this.weissAccessibilityCenterService.updateSettings(updatedSettings);
   }
 
-  ngOnInit() {
-    if (this.data) {
-      console.log(this.data);
-      this.moduleKeys = Object.keys(this.data.modules) as ModuleTypes[];
-    }
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
+    if (changes['data']) {
+      this.moduleKeys = Object.keys(this.data?.modules ?? {}) as ModuleTypes[];
+      if (this.selectedModule && !this.moduleKeys.includes(this.selectedModule)) {
+        this.showSelectionPanel = false;
+        this.selectedModule = undefined;
+      }
+    }
     if (
       changes['closeSelectionPanel'] &&
       changes['closeSelectionPanel'].currentValue === true

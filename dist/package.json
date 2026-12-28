@@ -1,33 +1,28 @@
 {
-  "name": "weiss-accessibility-center",
-  "version": "1.5.3",
   "peerDependencies": {
-    "@angular/common": ">=15",
-    "@angular/core": ">=15",
-    "@angular/forms": ">=15",
+    "@angular/common": ">=17 <23",
+    "@angular/core": ">=17 <23",
+    "@angular/forms": ">=17 <23",
     "rxjs": "^7.8.0"
   },
   "dependencies": {
-    "tslib": "^2.3.0",
-    "zone.js": "~0.15.0"
+    "tslib": "^2.3.0"
   },
-  "main": "dist/fesm2022/weiss-accessibility-center.mjs",
-  "module": "fesm2022/weiss-accessibility-center.mjs",
-  "types": "dist/index.d.ts",
   "sideEffects": false,
-  "overrides": {
-    "@angular/build": {
-      "vite": "7.3.8"
-    }
-  },
-  "typings": "index.d.ts",
+  "name": "weiss-accessibility-center",
+  "type": "module",
+  "main": "./fesm2022/weiss-accessibility-center.mjs",
+  "module": "./fesm2022/weiss-accessibility-center.mjs",
+  "typings": "./types/weiss-accessibility-center.d.ts",
+  "types": "./types/weiss-accessibility-center.d.ts",
   "exports": {
+    ".": {
+      "types": "./types/weiss-accessibility-center.d.ts",
+      "default": "./fesm2022/weiss-accessibility-center.mjs"
+    },
     "./package.json": {
       "default": "./package.json"
-    },
-    ".": {
-      "types": "./index.d.ts",
-      "default": "./fesm2022/weiss-accessibility-center.mjs"
     }
-  }
+  },
+  "version": "1.6.0"
 }
