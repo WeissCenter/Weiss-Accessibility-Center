@@ -41,12 +41,18 @@ export class PanelComponent {
   multiSelectable: boolean = false;
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['data'] && this.data) {
-      this.multiSelectable = this.data.multiSelectableAccordions ?? false;
-      this.moduleKeys = Object.keys(this.data.modules) as ModuleTypes[];
-      for (const key of this.moduleKeys) {
-        this.expand[key] ??= false;
-      }
+    if (!changes['data']) return;
+
+    this.multiSelectable = this.data?.multiSelectableAccordions ?? false;
+    this.moduleKeys = Object.keys(this.data?.modules ?? {}) as ModuleTypes[];
+
+    // Forget removed sections. In single-select mode, keep the first open module.
+    const previous = this.expand;
+    this.expand = {};
+    let hasOpenSection = false;
+    for (const key of this.moduleKeys) {
+      this.expand[key] = !!previous[key] && (this.multiSelectable || !hasOpenSection);
+      if (this.expand[key]) hasOpenSection = true;
     }
   }
 

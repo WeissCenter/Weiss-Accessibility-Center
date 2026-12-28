@@ -250,10 +250,15 @@ var PanelComponent = class PanelComponent {
 	accordionButtons;
 	multiSelectable = false;
 	ngOnChanges(changes) {
-		if (changes["data"] && this.data) {
-			this.multiSelectable = this.data.multiSelectableAccordions ?? false;
-			this.moduleKeys = Object.keys(this.data.modules);
-			for (const key of this.moduleKeys) this.expand[key] ??= false;
+		if (!changes["data"]) return;
+		this.multiSelectable = this.data?.multiSelectableAccordions ?? false;
+		this.moduleKeys = Object.keys(this.data?.modules ?? {});
+		const previous = this.expand;
+		this.expand = {};
+		let hasOpenSection = false;
+		for (const key of this.moduleKeys) {
+			this.expand[key] = !!previous[key] && (this.multiSelectable || !hasOpenSection);
+			if (this.expand[key]) hasOpenSection = true;
 		}
 	}
 	scrollElementIntoView(element) {
