@@ -133,10 +133,14 @@ export class WeissAccessibilityCenterService {
     this.accessibilitySettingsSubject.next(updatedSettings);
 
     if (this.isBrowser) {
-      localStorage.setItem(
-        "weiss-accessibility-settings",
-        JSON.stringify(updatedSettings)
-      );
+      try {
+        localStorage.setItem(
+          "weiss-accessibility-settings",
+          JSON.stringify(updatedSettings)
+        );
+      } catch {
+        // Keep settings active for this session when storage is blocked or full.
+      }
     }
 
     this.applySettings(updatedSettings);
@@ -178,19 +182,10 @@ export class WeissAccessibilityCenterService {
     root.setAttribute("data-weiss-accessibility-spacing", settings.spacing);
     root.setAttribute("data-weiss-accessibility-language", settings.language);
     root.setAttribute("data-weiss-accessibility-layout", settings.layout);
-    root.setAttribute("lang", settings.language);
-
-    // If the language is Arabic ('ar'), set the direction to RTL (Right-to-Left)
-    if (settings.language === "ar") {
-      root.setAttribute("dir", "rtl");
-    } else {
-      root.setAttribute("dir", ""); // Otherwise, reset direction to LTR (Left-to-Right)
-    }
   }
 
   // Method to reset settings to default values, or optionally only specified settings
   resetSettings(onlyThese: Array<keyof WeissAccessibilitySettings> = []): void {
-    console.log("Resetting: " + onlyThese);
     // If no specific settings were provided, reset all settings to default
     if (onlyThese.length === 0) {
       this.updateSettings(this.defaultWeissAccessibilitySettings);

@@ -18,6 +18,7 @@
             "index": "demo/index.html",
             "styles": [
               "node_modules/@uswds/uswds/dist/css/uswds.min.css",
+              "demo/a11y-center-tokens.scss",
               "demo/styles.scss",
               "src/lib/index.scss"
             ],

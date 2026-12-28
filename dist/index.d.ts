@@ -211,6 +211,7 @@ declare class PanelComponent {
     };
     constructor(weissAccessibilityCenterService: WeissAccessibilityCenterService);
     close(): void;
+    onAccordionClick(event: MouseEvent, module: ModuleTypes): void;
     toggleSection(module: ModuleTypes): void;
     ngOnInit(): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<PanelComponent, never>;
