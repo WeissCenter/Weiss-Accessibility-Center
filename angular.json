@@ -56,6 +56,41 @@
           }
         }
       }
+    },
+    "weiss-accessibility-center": {
+      "projectType": "library",
+      "root": "src",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "tsconfig.lib.json",
+            "outputPath": "dist",
+            "compilationMode": "partial",
+            "assets": [
+              {
+                "glob": "**/*.scss",
+                "input": "src/lib",
+                "ignore": [
+                  "templates/**"
+                ],
+                "output": "assets"
+              },
+              {
+                "glob": "README.md",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }

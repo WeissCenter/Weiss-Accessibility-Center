@@ -9,6 +9,7 @@ import {
   QueryList,
   ViewChild,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { CommonModule, AsyncPipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -24,6 +25,7 @@ import { WeissAccessibilityCenterService } from "../../weiss-accessibility-cente
   imports: [CommonModule, FormsModule, AsyncPipe],
   templateUrl: "./panel.component.html",
   styleUrl: "./panel.component.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class PanelComponent {
@@ -41,6 +43,10 @@ export class PanelComponent {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['data'] && this.data) {
       this.multiSelectable = this.data.multiSelectableAccordions ?? false;
+      this.moduleKeys = Object.keys(this.data.modules) as ModuleTypes[];
+      for (const key of this.moduleKeys) {
+        this.expand[key] ??= false;
+      }
     }
   }
 
@@ -57,7 +63,7 @@ export class PanelComponent {
       // Wait for DOM update
       setTimeout(() => {
         const contentElement = document.getElementById(sectionId);
-        if (contentElement && this.expand[sectionId]) {
+        if (contentElement && !contentElement.hidden) {
           this.scrollElementIntoView(contentElement);
         }
       }, 0);
@@ -96,16 +102,4 @@ export class PanelComponent {
 
     this.expand[module] = shouldExpand;
   }
-
-  ngOnInit() {
-    if (this.data) {
-      this.multiSelectable = this.data.multiSelectableAccordions?? false;
-      this.moduleKeys = Object.keys(this.data.modules) as ModuleTypes[];
-      this.expand = this.moduleKeys.reduce((acc, module) => {
-        acc[module] = false;
-        return acc;
-      }, {} as { [key in ModuleTypes]?: boolean });
-    }
-  }
-
 }

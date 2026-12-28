@@ -22,39 +22,39 @@ A reusable Angular component for managing accessibility options such as font siz
 
   
 
-## Installation
+## Installation and compatibility
 
-  
+Version 1.6.0 requires Angular 17 through 22 and RxJS 7.8. Angular 15 and 16 cannot compile the new control flow templates. If your application uses either version, keep your current library version until you upgrade Angular.
 
-Install the package directly from the GitHub repository via npm:
-
-  
+After the release tag is published, install the package from GitHub.
 
 ```bash
-
-npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.3
-
+npm install git+https://github.com/WeissCenter/Weiss-Accessibility-Center.git#v1.6.0
 ```
 
-  
+### Upgrading from 1.5.x
 
-## Usage
-
-> Preferred usage: The accessibility center is now structured as standalone artifacts. New integrations should import and use the standalone `WeissAccessibilityCenterComponent` and `WeissAccessibilityToggleDirective`. The NgModule wrapper is retained for legacy compatibility.
+- Keep existing standalone component and directive imports or the NgModule wrapper. Import public types from `weiss-accessibility-center` instead of referencing generated declaration files directly.
+- Applications that use Zone.js must provide their own Angular-compatible version. The library also works in zoneless applications.
+- The GitHub package includes compiled styles under `dist/assets`. Keep your USWDS+ defaults before the center styles.
+- Angular 22 builds the library in partial compilation mode. We tested the packed library in sample apps on Angular 17.0.0, 17.3.12, 18.2.14, 19.2.25, 20.3.17, 21.1.2 and 22.3.4. Angular [recommends using an application compiler at least as new as the library compiler](https://angular.dev/tools/libraries/creating-libraries). Verify older applications with their production build before rollout.
 
 ## Local development
 
-Use Node.js 22.22.0 to build and test this repository. The version is pinned in `.nvmrc`. With nvm installed, run these commands from the repository root.
+Use Node.js 24.16.0 with the repository's Angular 22 and TypeScript 6 tooling. From the repository root, run the following commands with nvm installed.
 
 ```bash
 nvm install
 nvm use
-npm ci
+npm ci --engine-strict
+npm run test:types
 npm test -- --runInBand
 npm run build
 ```
 
-The Angular CLI dependency `@hono/node-server` requires Node.js 22.12.0 or later. On Node.js 20, npm rejects the development install when strict engine checks are enabled. The development pin does not change the runtime requirements for applications that use the library.
+The Angular library builder reads `src/package.json` and writes the compiled package to `dist`. The root manifest points GitHub installs at that output. Keep versions and dependencies in both manifests aligned and commit the rebuilt distribution with each release. Run the library build before building the demo because the library build clears `dist`.
+
+The npm overrides update the glob matching libraries used by Jest and its coverage tooling. Revisit them when Jest and `test-exclude` accept patched versions directly.
 
 ## Local Demo Playground
 
@@ -73,6 +73,8 @@ To verify the playground build without starting the dev server:
 ```bash
 npm run build:demo
 ```
+
+## Usage
 
 ### Preferred: Standalone Usage
 
@@ -194,11 +196,11 @@ export  class  AppModule {}
 
 ```
 
-In your project's main stylesheet, import the accessibility center styles:
+For the GitHub installation, load the center in your project's main Sass stylesheet after the USWDS+ modules. If your project uses CSS imports, list the center stylesheet last in the Angular workspace styles array instead.
 
 ```scss
 
-@import '../node_modules/weiss-accessibility-center/assets/index.scss';
+@use 'weiss-accessibility-center/dist/assets/index';
 
 ```
 

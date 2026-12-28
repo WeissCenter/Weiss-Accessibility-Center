@@ -40,8 +40,7 @@ describe('PanelComponent', () => {
   });
 
   it('opens an accordion section when its heading button is clicked', () => {
-    component.data = panelData;
-    component.ngOnInit();
+    fixture.componentRef.setInput('data', panelData);
     fixture.detectChanges();
 
     const root: HTMLElement = fixture.nativeElement;
@@ -79,8 +78,8 @@ describe('PanelComponent', () => {
   });
 
   it('closes other accordion sections unless multi-select is enabled', () => {
-    component.data = panelData;
-    component.ngOnInit();
+    fixture.componentRef.setInput('data', panelData);
+    fixture.detectChanges();
 
     component.toggleSection('fontSize');
     component.toggleSection('theme');
