@@ -26,7 +26,10 @@ describe('demo accessibility center styles', () => {
   });
 
   it('defines the USWDS custom properties required by panel and strip styles', () => {
-    const tokenStyles = readFileSync('demo/a11y-center-tokens.scss', 'utf8');
+    const tokenStyles = getDemoBuildOptions().styles
+      .filter((path: string) => path.startsWith('demo/'))
+      .map((path: string) => readFileSync(path, 'utf8'))
+      .join('\n');
 
     [
       '--usa-base-lightest',
@@ -41,7 +44,7 @@ describe('demo accessibility center styles', () => {
       '--usa-modal-overlay-background-color',
       '--usa-color-yellow-vivid-10',
     ].forEach((token) => {
-      expect(tokenStyles).toContain(token);
+      expect(tokenStyles).toMatch(new RegExp(`${token}\\s*:\\s*[^;}\\s]`));
     });
   });
 

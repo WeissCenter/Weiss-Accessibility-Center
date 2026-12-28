@@ -79,6 +79,12 @@ export class PanelComponent {
     );
   }
 
+  onAccordionClick(event: MouseEvent, module: ModuleTypes): void {
+    // USWDS also delegates accordion clicks to the document. Angular owns these buttons.
+    event.stopPropagation();
+    this.toggleSection(module);
+  }
+
   public toggleSection(module: ModuleTypes): void {
     const shouldExpand = !this.expand[module];
 

@@ -60,6 +60,24 @@ describe('PanelComponent', () => {
     expect(content.hidden).toBe(false);
   });
 
+  it('keeps accordion clicks out of delegated USWDS handlers', () => {
+    fixture.componentRef.setInput('data', { ...panelData, multiSelectableAccordions: true });
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const delegatedClick = jest.fn();
+    root.addEventListener('click', delegatedClick);
+    const buttons = root.querySelectorAll<HTMLButtonElement>('.usa-accordion__button');
+    buttons.forEach(button => button.click());
+    fixture.detectChanges();
+    expect(delegatedClick).not.toHaveBeenCalled();
+    expect(component.expand.fontSize).toBe(true);
+    expect(component.expand.theme).toBe(true);
+    buttons[0].click();
+    fixture.detectChanges();
+    expect(buttons[0].getAttribute('aria-expanded')).toBe('false');
+    expect(component.expand.theme).toBe(true);
+  });
+
   it('closes other accordion sections unless multi-select is enabled', () => {
     component.data = panelData;
     component.ngOnInit();

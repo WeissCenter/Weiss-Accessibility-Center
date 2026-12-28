@@ -1,6 +1,6 @@
 {
   "name": "weiss-accessibility-center",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "peerDependencies": {
     "@angular/common": ">=15",
     "@angular/core": ">=15",

@@ -32,7 +32,7 @@ Install the package directly from the GitHub repository via npm:
 
 ```bash
 
-npm install git+https://github.com/WeissCenter/Weiss-Accessibility-Center#v1.3.0
+npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.2
 
 ```
 
@@ -314,6 +314,8 @@ The options object supports customization for several modules such as font size,
 | **selectedLanguage** | The currently selected language code (e.g., 'en', 'es') | 'en'
 
 #### Language Map Support
+
+The host application controls the document’s `lang` and `dir` attributes. Update them when the page content changes language. The center stores language preferences separately in `data-weiss-accessibility-language`.
 
 You can pass a `languageMap` input to the accessibility center to provide custom translations for different languages. The component will use the provided map to swap out text dynamically when the selected language changes.
 
