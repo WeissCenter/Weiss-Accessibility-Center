@@ -32,7 +32,7 @@ Install the package directly from the GitHub repository via npm:
 
 ```bash
 
-npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.2
+npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.3
 
 ```
 
@@ -41,6 +41,20 @@ npm install git+https://github.com/WeissCenter/accessibility-center#v1.5.2
 ## Usage
 
 > Preferred usage: The accessibility center is now structured as standalone artifacts. New integrations should import and use the standalone `WeissAccessibilityCenterComponent` and `WeissAccessibilityToggleDirective`. The NgModule wrapper is retained for legacy compatibility.
+
+## Local development
+
+Use Node.js 22.22.0 to build and test this repository. The version is pinned in `.nvmrc`. With nvm installed, run these commands from the repository root.
+
+```bash
+nvm install
+nvm use
+npm ci
+npm test -- --runInBand
+npm run build
+```
+
+The Angular CLI dependency `@hono/node-server` requires Node.js 22.12.0 or later. On Node.js 20, npm rejects the development install when strict engine checks are enabled. The development pin does not change the runtime requirements for applications that use the library.
 
 ## Local Demo Playground
 
